@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DAS WETTER — немецкая лексика: погода</title>
+<meta name="description" content="Немецкий язык, тема «Погода». Пиксельный мир, озвучка, 60 слов с иконками, грамматика безличного es, прогноз погоды и тренажёр.">
+<meta name="theme-color" content="#1D1F21">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%234FA9E8'/><rect x='9' y='2' width='5' height='5' fill='%23FFD83D'/><rect x='2' y='7' width='9' height='3' fill='%23fff'/><rect x='3' y='12' width='1' height='3' fill='%239CC8EA'/><rect x='7' y='11' width='1' height='4' fill='%239CC8EA'/><rect x='11' y='12' width='1' height='3' fill='%239CC8EA'/></svg>">
+</head>
+<body>
+
+<div class="xpbar" aria-hidden="true"><b id="xpfill"></b><span id="xplvl">0</span></div>
+
+<header class="topbar" id="topbar">
+  <a class="brand" href="#top">
+    <span class="brand__cube" id="brandCube"></span>
+    <span class="brand__txt"><b>DAS WETTER</b><i>Deutsch · A1—B1</i></span>
+  </a>
+  <nav class="topnav">
+    <a href="#station">Станция</a>
+    <a href="#wortschatz">Слова</a>
+    <a href="#grammatik">Грамматика</a>
+    <a href="#thermo">Термометр</a>
+    <a href="#bericht">Прогноз</a>
+    <a href="#test">Тест</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="hero__world">
+    <canvas id="heroCanvas" aria-label="Пиксельный мир с погодой"></canvas>
+    <div class="hero__scan" aria-hidden="true"></div>
+  </div>
+  <div class="hero__body">
+    <p class="kicker">Lexica · Thema 07</p>
+    <h1 class="title">WIE IST<br>DAS WETTER?</h1>
+    <p class="sub">Немецкая лексика погоды: 60 слов с картинками, живой мир, озвучка и грамматика безличного <b>es</b>.</p>
+    <div class="hero__cta">
+      <a class="btn btn--green" href="#station"><span>НАЧАТЬ</span></a>
+      <a class="btn" href="#wortschatz"><span>СЛОВАРЬ</span></a>
+    </div>
+    <ul class="hero__stats">
+      <li><b>60</b><span>слов</span></li>
+      <li><b>32</b><span>иконки</span></li>
+      <li><b>8</b><span>видов погоды</span></li>
+      <li><b>5</b><span>правил</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= 1. СТАНЦИЯ ================= -->
+<section class="sec" id="station">
+  <div class="wrap">
+    <header class="head">
+      <p class="kicker">01 — Wetterstation</p>
+      <h2 class="h2">Погодная станция</h2>
+      <p class="lead">Выбери блок погоды — мир изменится, а фраза прозвучит по-немецки. Это и есть модель ответа на вопрос <b>Wie ist das Wetter?</b></p>
+    </header>
+
+    <div class="station panel">
+      <div class="station__screen">
+        <canvas id="stationCanvas" aria-label="Мир, реагирующий на выбранную погоду"></canvas>
+      </div>
+      <div class="station__hud">
+          <img id="stationIcon" class="pix pix--xl" alt="">
+          <div>
+            <p class="station__de" id="stationDe">Es ist sonnig.</p>
+            <p class="station__ru" id="stationRu">Солнечно.</p>
+          </div>
+          <button class="say" id="stationSay" data-say="Es ist sonnig." aria-label="Произнести">🔊</button>
+      </div>
+      <div class="hotbar" id="hotbar" role="tablist" aria-label="Виды погоды"></div>
+      <p class="station__hint">Собери все восемь — получишь достижение.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 2. СЛОВАРЬ ================= -->
+<section class="sec sec--alt" id="wortschatz">
+  <div class="wrap">
+    <header class="head">
+      <p class="kicker">02 — Wortschatz</p>
+      <h2 class="h2">Словарь</h2>
+      <p class="lead">Слова разложены по гнёздам, а не по алфавиту: так они запоминаются связками. Нажми на блок — услышишь слово и увидишь пример.</p>
+    </header>
+
+    <div class="legend panel">
+      <span>Род кодируется цветом:</span>
+      <i class="tag tag--der">der</i><span>мужской</span>
+      <i class="tag tag--die">die</i><span>женский</span>
+      <i class="tag tag--das">das</i><span>средний</span>
+    </div>
+
+    <div class="tabs" id="tabs"></div>
+    <p class="tabhint" id="tabhint"></p>
+    <div class="items" id="items"></div>
+  </div>
+</section>
+
+<!-- ================= 3. ГРАММАТИКА ================= -->
+<section class="sec" id="grammatik">
+  <div class="wrap">
+    <header class="head">
+      <p class="kicker">03 — Grammatik</p>
+      <h2 class="h2">Пять правил,<br>которые закрывают тему</h2>
+      <p class="lead">Погода — самая грамматически «нагруженная» бытовая тема: безличные глаголы, es gibt + Akkusativ, число при Grad и умлаут в сравнении. Разбираем по порядку.</p>
+    </header>
+    <div class="gram" id="gram"></div>
+
+    <h3 class="h3">Ловушки для русскоговорящих</h3>
+    <p class="lead lead--tight">Шесть ошибок, которые звучат в каждой второй группе. Прочитайте один раз — и больше не делайте.</p>
+    <div class="fallen" id="fallen"></div>
+  </div>
+</section>
+
+<!-- ================= 4. ТЕРМОМЕТР ================= -->
+<section class="sec sec--alt" id="thermo">
+  <div class="wrap">
+    <header class="head">
+      <p class="kicker">04 — Temperatur</p>
+      <h2 class="h2">Термометр</h2>
+      <p class="lead">Двигай ползунок. Немецкое число пишется словом, потому что в разговоре температуру произносят, а не показывают.</p>
+    </header>
+
+    <div class="thermo panel">
+      <div class="thermo__vis">
+        <div class="thermo__tube"><b id="tubeFill"></b></div>
+        <img id="thermoIcon" class="pix pix--xl" alt="">
+      </div>
+      <div class="thermo__info">
+        <p class="thermo__num" id="thermoNum">+20 °C</p>
+        <p class="thermo__word" id="thermoWord">zwanzig Grad</p>
+        <p class="thermo__de" id="thermoDe">Es sind zwanzig Grad.</p>
+        <p class="thermo__ru" id="thermoRu">Двадцать градусов.</p>
+        <p class="thermo__state" id="thermoState">Es ist warm. — Тепло.</p>
+        <p class="thermo__tip" id="thermoTip"></p>
+        <button class="btn btn--sm" id="thermoSay"><span>ПРОИЗНЕСТИ</span></button>
+      </div>
+      <input id="thermoRange" type="range" min="-20" max="40" value="20" step="1" aria-label="Температура">
+      <div class="thermo__scale"><span>−20</span><span>0</span><span>+20</span><span>+40</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 5. ПРОГНОЗ ================= -->
+<section class="sec" id="bericht">
+  <div class="wrap">
+    <header class="head">
+      <p class="kicker">05 — Wetterbericht</p>
+      <h2 class="h2">Прогноз погоды</h2>
+      <p class="lead">Настоящий формат немецкого прогноза: сначала регион, потом явление, потом температура. Нажимай на карточки и строки — всё озвучено.</p>
+    </header>
+
+    <div class="cities" id="cities"></div>
+
+    <div class="report panel">
+      <div class="report__ctrl">
+        <button class="btn btn--green btn--sm" id="playReport"><span>▶ ВЕСЬ ПРОГНОЗ</span></button>
+        <button class="btn btn--sm" id="stopReport"><span>■ СТОП</span></button>
+      </div>
+      <div id="reportLines"></div>
+    </div>
+
+    <h3 class="h3">Диалог</h3>
+    <div class="report panel">
+      <div class="report__ctrl">
+        <button class="btn btn--green btn--sm" id="playDialog"><span>▶ ВЕСЬ ДИАЛОГ</span></button>
+        <button class="btn btn--sm" id="stopDialog"><span>■ СТОП</span></button>
+      </div>
+      <div id="dialogLines"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 6. ТЕСТ ================= -->
+<section class="sec sec--alt" id="test">
+  <div class="wrap">
+    <header class="head">
+      <p class="kicker">06 — Test</p>
+      <h2 class="h2">Тренажёр</h2>
+      <p class="lead">Десять заданий четырёх типов: узнать слово по картинке, вспомнить перевод, поставить артикль и достроить безличную конструкцию. Три сердца.</p>
+    </header>
+
+    <div class="quiz panel" id="quiz">
+      <div class="quiz__start" id="quizStart">
+        <img class="pix pix--xl" id="quizStartIcon" alt="">
+        <p>10 заданий · 3 жизни</p>
+        <button class="btn btn--green" id="quizGo"><span>ИГРАТЬ</span></button>
+      </div>
+
+      <div class="quiz__play" id="quizPlay" hidden>
+        <div class="quiz__top">
+          <span class="hearts" id="hearts"></span>
+          <span class="quiz__count" id="quizCount">1/10</span>
+        </div>
+        <div class="quiz__stage">
+          <img class="pix pix--xl" id="quizIcon" alt="" hidden>
+          <p class="quiz__q" id="quizQ"></p>
+        </div>
+        <div class="quiz__opts" id="quizOpts"></div>
+        <p class="quiz__fb" id="quizFb"></p>
+      </div>
+
+      <div class="quiz__end" id="quizEnd" hidden>
+        <p class="quiz__score" id="quizScore">0/10</p>
+        <p class="quiz__verdict" id="quizVerdict"></p>
+        <button class="btn btn--green" id="quizAgain"><span>ЕЩЁ РАЗ</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= OUTRO ================= -->
+<section class="sec sec--outro">
+  <div class="wrap">
+    <div class="outro panel">
+      <h2 class="h2 h2--c">Was für ein Wetter!</h2>
+      <p>Погода — тема, где немецкий раскрывает свою логику: там, где в русском действует дождь, в немецком действует пустое <b>es</b>. Поймёте это здесь — поймёте половину безличных конструкций языка.</p>
+      <div class="outro__row" id="achList"></div>
+      <a class="btn btn--green" href="#station"><span>ЕЩЁ РАЗ</span></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <p>LEXICA · Thema 07 — Das Wetter</p>
+  <p class="foot__note">Графика нарисована кодом: каждая иконка — сетка 16×16 пикселей. Озвучка — Web Speech API (de-DE).</p>
+</footer>
+
+<nav class="mobilebar" id="mobilebar" aria-label="Разделы"></nav>
+
+<div class="ach" id="ach" aria-live="polite">
+  <img class="pix" id="achIcon" alt="">
+  <div><b id="achTitle"></b><span id="achDesc"></span></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="assets/js/icons.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/world.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
