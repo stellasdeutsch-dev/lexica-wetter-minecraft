@@ -211,7 +211,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .item__ex b{display:block;color:var(--aqua);font-family:var(--ff-p);font-size:15px;font-weight:400}
 
 /* ---------- ГРАММАТИКА ---------- */
-.gram{display:grid;gap:14px}
+.gram{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
 .gcard{padding:14px}
 .gcard__t{margin:0 0 8px;font-family:var(--ff-p);font-size:clamp(20px,5vw,26px);color:var(--gold);text-shadow:2px 2px 0 #000}
 .gcard__l{margin:0 0 14px;font-size:14px;color:#C3CDD3}
