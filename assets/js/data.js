@@ -31,7 +31,7 @@ const WORTSCHATZ = [
     { art:'das', de:'Gewitter',     ru:'гроза',        ic:'gewitter', ex:'Es gibt ein Gewitter.',             exru:'Будет гроза.' },
     { art:'der', de:'Blitz',        ru:'молния',       ic:'blitz',    ex:'Ein Blitz war am Himmel.',          exru:'На небе была молния.' },
     { art:'der', de:'Donner',       ru:'гром',         ic:'gewitter', ex:'Nach dem Blitz kommt der Donner.',  exru:'После молнии приходит гром.' },
-    { art:'der', de:'Schauer',      ru:'ливень',       ic:'schauer',  ex:'Am Nachmittag gibt es Schauer.',    exru:'Днём будут ливни.' },
+    { art:'der', de:'Schauer', ru:'короткий дождь',       ic:'schauer',  ex:'Am Nachmittag gibt es Schauer.',    exru:'Днём будут ливни.' },
     { art:'der', de:'Tropfen',      ru:'капля',        ic:'tropfen',  ex:'Die ersten Tropfen fallen.',        exru:'Падают первые капли.' },
     { art:'die', de:'Schneeflocke', ru:'снежинка',     ic:'flocke',   ex:'Eine Schneeflocke fällt langsam.',  exru:'Снежинка медленно падает.' }
   ]
