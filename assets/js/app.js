@@ -305,7 +305,7 @@ let heard = 0;
     d.insertAdjacentHTML('beforeend',
       '<p class="city__de">' + c.de + '</p><p class="city__ru">' + c.ru + '</p>' +
       '<p class="city__t">' + c.t + '°</p>');
-    d.addEventListener('click', () => Speech.say('In ' + c.de + ' sind es ' + numToDe(c.t) + ' Grad. Es gibt ' + c.w + '.'));
+    d.addEventListener('click', () => Speech.say('In ' + c.de + ' sind es ' + numToDe(c.t) + ' Grad. ' + ({ Wind: 'Es ist windig', Sonne: 'Es ist sonnig' }[c.w] || 'Es gibt ' + c.w) + '.'));
     cbox.appendChild(d);
   });
 
